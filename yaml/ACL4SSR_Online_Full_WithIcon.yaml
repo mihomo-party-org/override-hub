@@ -4,6 +4,7 @@ proxy-groups:
     type: select
     proxies:
       - 自动选择
+      - AI-UNHK
       - 台湾节点
       - 狮城节点
       - 日本节点
@@ -15,11 +16,13 @@ proxy-groups:
   - name: 手动切换
     icon: https://testingcf.jsdelivr.net/gh/shindgewongxj/WHATSINStash@master/icon/select.png
     include-all: true
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|剩余流量|总流量|套餐流量|流量剩余|流量重置|流量到期|发放新流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+(\.\d+)?\s*[GMT]B
     type: select
   - name: 自动选择
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
     type: url-test
     include-all: true
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|剩余流量|总流量|套餐流量|流量剩余|流量重置|流量到期|发放新流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+(\.\d+)?\s*[GMT]B
     interval: 300
     tolerance: 50
   - name: 电报消息
@@ -40,32 +43,26 @@ proxy-groups:
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Bot.png
     type: select
     proxies:
-      - 节点选择
-      - 自动选择
       - AI-UNHK
       - 狮城节点
       - 台湾节点
       - 日本节点
       - 美国节点
       - 韩国节点
-      - 香港节点
+      - 节点选择
+      - 自动选择
       - 手动切换
-      - DIRECT
   - name: AI-UNHK
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
     type: select
     include-all: true
-    exclude-filter: (?i)港|HK|hk|Hong Kong|HongKong|hongkong
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|剩余流量|总流量|套餐流量|流量剩余|流量重置|流量到期|发放新流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+(\.\d+)?\s*[GMT]B|港|🇭🇰|hong\s*kong|(?:^|[^a-z])hkg?(?:$|[^a-z])|澳门|澳門|🇲🇴|macau|macao|回国|中国大陆|大陆|内地|🇨🇳|china|俄罗斯|俄国|莫斯科|伯力|圣彼得堡|🇷🇺|russia|(?:^|[^a-z])rus?(?:$|[^a-z])|白俄|🇧🇾|belarus|伊朗|🇮🇷|iran|朝鲜|🇰🇵|古巴|🇨🇺
     proxies:
-      - 节点选择
-      - 自动选择
       - 狮城节点
       - 台湾节点
       - 日本节点
       - 美国节点
       - 韩国节点
-      - 手动切换
-      - DIRECT
   - name: 油管视频
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
     type: select
@@ -216,6 +213,7 @@ proxy-groups:
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netease_Music.png
     type: select
     include-all: true
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|剩余流量|总流量|套餐流量|流量剩余|流量重置|流量到期|发放新流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+(\.\d+)?\s*[GMT]B
     filter: (?i)网易|音乐|NetEase|Music
     proxies:
       - DIRECT
@@ -257,53 +255,63 @@ proxy-groups:
   - name: 香港节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
     include-all: true
-    filter: (?i)港|HK|hk|Hong Kong|HongKong|hongkong
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|剩余流量|总流量|套餐流量|流量剩余|流量重置|流量到期|发放新流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+(\.\d+)?\s*[GMT]B
+    filter: (?i)港|🇭🇰|hong\s*kong|(?:^|[^a-z])hkg?(?:$|[^a-z])
     type: url-test
     interval: 300
     tolerance: 50
   - name: 日本节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
     include-all: true
-    filter: (?i)日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|剩余流量|总流量|套餐流量|流量剩余|流量重置|流量到期|发放新流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+(\.\d+)?\s*[GMT]B
+    filter: (?i)日本|🇯🇵|川日|东京|大阪|泉日|埼玉|沪日|深日|广日|名古屋|福冈|北海道|japan|(?:^|[^a-z])jpn?(?:$|[^a-z])
     type: url-test
     interval: 300
     tolerance: 50
   - name: 美国节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
     include-all: true
-    filter: (?i)美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|剩余流量|总流量|套餐流量|流量剩余|流量重置|流量到期|发放新流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+(\.\d+)?\s*[GMT]B
+    filter: (?i)美国|🇺🇸|🇺🇲|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|纽约|迈阿密|亚特兰大|丹佛|united\s*states|(?:^|[^a-z])usa?(?:$|[^a-z])
     type: url-test
     interval: 300
     tolerance: 50
   - name: 台湾节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
     include-all: true
-    filter: (?i)台|新北|彰化|TW|Taiwan
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|剩余流量|总流量|套餐流量|流量剩余|流量重置|流量到期|发放新流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+(\.\d+)?\s*[GMT]B
+    filter: (?i)台湾|台灣|🇹🇼|台北|新北|彰化|台中|高雄|新竹|桃园|沪台|深台|广台|hinet|taiwan|(?:^|[^a-z])(tw|twn)(?:$|[^a-z])
     type: url-test
     interval: 300
     tolerance: 50
   - name: 狮城节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
     include-all: true
-    filter: (?i)新加坡|坡|狮城|SG|Singapore
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|剩余流量|总流量|套餐流量|流量剩余|流量重置|流量到期|发放新流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+(\.\d+)?\s*[GMT]B
+    filter: (?i)新加坡|🇸🇬|狮城|沪新|深新|广新|singapore|(?:^|[^a-z])sgp?(?:$|[^a-z])
     type: url-test
     interval: 300
     tolerance: 50
   - name: 韩国节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png
     include-all: true
-    filter: (?i)KR|Korea|KOR|首尔|韩|韓
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|剩余流量|总流量|套餐流量|流量剩余|流量重置|流量到期|发放新流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+(\.\d+)?\s*[GMT]B
+    filter: (?i)韩国|韓國|🇰🇷|首尔|春川|釜山|仁川|沪韩|深韩|korea|(?:^|[^a-z])(kr|kor)(?:$|[^a-z])
     type: url-test
     interval: 300
     tolerance: 50
   - name: 奈飞节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflix.png
     include-all: true
-    filter: (?i)NF|奈飞|解锁|Netflix|NETFLIX|Media
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|剩余流量|总流量|套餐流量|流量剩余|流量重置|流量到期|发放新流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+(\.\d+)?\s*[GMT]B
+    filter: (?i)奈飞|解锁|netflix|(?:^|[^a-z])(nf|media)(?:$|[^a-z])
     type: select
+    proxies:
+      - 节点选择
   - name: GLOBAL
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
     include-all: true
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|剩余流量|总流量|套餐流量|流量剩余|流量重置|流量到期|发放新流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+(\.\d+)?\s*[GMT]B
     type: select
     proxies:
       - 节点选择
@@ -537,14 +545,14 @@ rule-providers:
   ChinaDomain:
     url: https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/ChinaDomain.list
     path: ./ruleset/ChinaDomain.list
-    behavior: domain
+    behavior: classical
     interval: 86400
     format: text
     type: http
   ChinaCompanyIp:
     url: https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/ChinaCompanyIp.list
     path: ./ruleset/ChinaCompanyIp.list
-    behavior: ipcidr
+    behavior: classical
     interval: 86400
     format: text
     type: http
@@ -561,16 +569,26 @@ rules:
   - "RULE-SET,UnBan,全球直连"
   - "RULE-SET,BanAD,广告拦截"
   - "RULE-SET,BanProgramAD,应用净化"
+  - "RULE-SET,AI-MIX,AI-UNHK"
+  - "RULE-SET,OpenAi,OpenAi"
+  - "DOMAIN-SUFFIX,prodregistryv2.org,AI-UNHK"
+  - "DOMAIN-SUFFIX,featureassets.org,AI-UNHK"
+  - "DOMAIN-SUFFIX,statsig.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,statsigapi.net,AI-UNHK"
+  - "DOMAIN-SUFFIX,arkoselabs.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,stripe.network,AI-UNHK"
+  - "DOMAIN-SUFFIX,livekit.cloud,AI-UNHK"
+  - "DOMAIN-SUFFIX,cursorapi.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,cursor-cdn.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,githubcopilot.com,AI-UNHK"
   - "RULE-SET,GoogleFCM,谷歌FCM"
   - "RULE-SET,GoogleCN,全球直连"
   - "RULE-SET,SteamCN,全球直连"
-  - "RULE-SET,AI-MIX,AI-UNHK"
   - "RULE-SET,Bing,微软Bing"
   - "RULE-SET,OneDrive,微软云盘"
   - "RULE-SET,Microsoft,微软服务"
   - "RULE-SET,Apple,苹果服务"
   - "RULE-SET,Telegram,电报消息"
-  - "RULE-SET,OpenAi,OpenAi"
   - "RULE-SET,NetEaseMusic,网易音乐"
   - "RULE-SET,Epic,游戏平台"
   - "RULE-SET,Origin,游戏平台"
@@ -585,8 +603,8 @@ rules:
   - "RULE-SET,ChinaMedia,国内媒体"
   - "RULE-SET,ProxyMedia,国外媒体"
   - "RULE-SET,ProxyGFWlist,节点选择"
-  - "RULE-SET,ChinaDomain,全球直连"
-  - "RULE-SET,ChinaCompanyIp,全球直连"
+  - "RULE-SET,ChinaDomain,全球直连,no-resolve"
+  - "RULE-SET,ChinaCompanyIp,全球直连,no-resolve"
   - "RULE-SET,Download,全球直连"
-  - "GEOIP,CN,全球直连"
+  - "GEOIP,CN,全球直连,no-resolve"
   - "MATCH,漏网之鱼"
